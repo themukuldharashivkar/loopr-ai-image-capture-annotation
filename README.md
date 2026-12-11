@@ -1,0 +1,77 @@
+# Snap & Annotate
+
+A React app that captures high-resolution photos with the device camera, rates their quality, and lets you draw and label bounding boxes on them. It works on desktop, tablet and mobile, including touch.
+
+**Flow:** Camera → Review (quality check) → Annotate → Export JSON
+
+## Features
+
+- **Camera**: live preview from the highest resolution the camera supports, front/back camera switch, and full-resolution stills via `ImageCapture` where available
+- **Torch**: on/off toggle on supported devices. The button shows the state the camera reports back, and it is disabled with an explanation where the torch isn't supported
+- **Errors**: clear messages for permission denied, no camera, camera busy or disconnected, insecure context and unsupported browsers. An **upload a photo** fallback is always available
+- **Quality indicator**: resolution, file size, sharpness and lighting, each rated good / fair / poor with a tip on how to improve. A poor photo makes *Retake* the primary action
+- **Annotation**: draw boxes by dragging; select, move, resize (handles), rename and delete them (button or `Delete` key). Boxes stay aligned at any screen size. Export as JSON in original-image pixels
+
+## Getting started
+
+Requires Node 20+.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The camera works on `localhost` without HTTPS.
+
+**Testing on a phone:** browsers only allow the camera on HTTPS (or localhost). The dev server listens on your network, but a plain `http://192.168.x.x` address will be refused camera access. Use one of these options:
+- deploy (see below) and open the HTTPS URL, or
+- run a tunnel such as `npx localtunnel --port 5173` or `cloudflared tunnel --url http://localhost:5173`.
+
+### Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm test` | Run unit and component tests (Vitest) |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | Lint (oxlint) |
+| `npm run build` | Production build into `dist/` |
+
+### Deploying
+
+It's a static site. On Vercel or Netlify, import the repo and use build command `npm run build` with output directory `dist`. Both serve over HTTPS, which the camera needs.
+
+## Project structure
+
+```
+src/
+├── App.tsx               # Step flow: camera → review → annotate
+├── types.ts              # Shared types (Photo, Annotation, Rect…)
+├── screens/              # One component per step
+├── camera/               # useCamera hook, capture strategy, torch/resolution, error mapping
+├── quality/              # Pixel metrics, thresholds, quality hook and indicator
+├── annotation/           # Geometry, reducer, Konva canvas, box and list components
+├── components/           # Small shared UI (icons, upload button)
+├── hooks/                # Generic hooks (element size, image loading)
+└── utils/                # Formatting, file download
+```
+
+The rule throughout is that **logic lives in plain functions and hooks, and components only render**. Geometry, quality scoring, the annotation reducer, error mapping and torch handling are all pure or mockable, and each is unit tested.
+
+## Key decisions
+
+- **Vite + React + TypeScript**: fast setup, typed browser APIs
+- **react-konva** for the annotation canvas: it provides hit-testing, dragging and a resize `Transformer`, all with pointer and touch support. Writing that by hand would take much longer and be harder to test
+- **Plain CSS with design tokens** instead of a UI framework: the app has few screens, and a single readable stylesheet is easier to follow than utility classes or a component library
+- **`useReducer` for annotations**: every edit is an explicit action, and the reducer is tested without React
+- **Lazy-loaded editor**: Konva makes up most of the bundle, so it only downloads when you reach the annotate step (initial JS is about 75 KB gzipped)
+
+More detail is in [TECHNICAL_NOTES.md](TECHNICAL_NOTES.md).
+
+## Known limitations
+
+- **Torch** only works where the browser exposes it, which in practice means Chrome on Android. iOS Safari and desktop browsers don't support it, so the button is disabled there. On some Android devices `takePhoto()` briefly turns the torch off while capturing
+- **ImageCapture** is Chromium-only. Safari and Firefox capture a full-size frame from the video stream instead, which is limited to the stream's resolution (often 1080p–4K rather than the full sensor)
+- **Quality thresholds** are heuristics tuned on typical phone photos. Sharpness is a global measure, so a photo with a sharp subject on a deliberately blurred background can rate as "soft"
+- **Annotations are kept in memory**: they are lost on reload. Use Export to save them
+- Boxes are axis-aligned rectangles only (no rotation or polygons). There is no undo/redo or zoom/pan
