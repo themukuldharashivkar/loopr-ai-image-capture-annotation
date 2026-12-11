@@ -77,7 +77,7 @@ More detail is in [TECHNICAL_NOTES.md](TECHNICAL_NOTES.md).
 
 ## Known limitations
 
-- **Torch** only works where the browser exposes it. It has been tested on iPhone Safari, and Chrome on Android supports it too. Desktop browsers and Firefox don't, so the button is disabled there. On some devices taking a photo briefly turns the torch off
+- **Torch** only works where the browser exposes it. It has been tested on iPhone Safari, and Chrome on Android supports it too. Desktop browsers and Firefox don't, so the button is disabled there. With the torch on, photos are taken from the live video stream (see the technical notes). On devices where the stream is smaller than the sensor, those photos have a lower resolution
 - **ImageCapture** (full-resolution stills) is available in Chromium browsers and recent iOS Safari. Where it isn't (e.g. Firefox), the app captures a full-size frame from the video stream instead, which is limited to the stream's resolution
 - **Quality thresholds** are heuristics tuned on typical phone photos. Sharpness is a global measure (shown as a 0–100 score), so a photo with a sharp subject on a deliberately blurred background can rate as "soft"
 - **Annotations are kept in memory**: they are lost on reload. Use Export to save them

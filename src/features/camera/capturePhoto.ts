@@ -9,20 +9,30 @@ interface ImageCaptureLike {
 }
 type ImageCaptureConstructor = new (track: MediaStreamTrack) => ImageCaptureLike
 
+interface CaptureOptions {
+  /** Whether the torch is currently lit. */
+  torchOn: boolean
+}
+
 /**
  * Takes a still photo from the camera.
  *
  * 1. ImageCapture.takePhoto() (Chromium, recent iOS Safari) uses the camera's photo pipeline and can
  *    return images larger than the video stream, so it's preferred.
  * 2. Otherwise the current video frame is drawn to a canvas at full stream size.
+ *
+ * When the torch is on we always use the video frame: takePhoto() reconfigures the
+ * camera for a still shot, which switches the torch off on some devices and gives
+ * a dark photo. The video frame is exactly what the (lit) preview shows.
  */
 export async function captureStill(
   track: MediaStreamTrack,
   video: HTMLVideoElement,
+  { torchOn }: CaptureOptions,
 ): Promise<{ blob: Blob; method: CaptureMethod }> {
   const ImageCapture = (globalThis as { ImageCapture?: ImageCaptureConstructor }).ImageCapture
 
-  if (ImageCapture) {
+  if (ImageCapture && !torchOn) {
     try {
       const blob = await takeFullResolutionPhoto(new ImageCapture(track))
       return { blob, method: 'image-capture' }

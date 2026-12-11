@@ -113,9 +113,9 @@ export function useCamera() {
     const video = videoRef.current
     if (!track || !video) throw new Error('The camera is not ready yet.')
 
-    const { blob, method } = await captureStill(track, video)
+    const { blob, method } = await captureStill(track, video, { torchOn })
     return createPhoto(blob, method)
-  }, [])
+  }, [torchOn])
 
   return {
     videoRef,

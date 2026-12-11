@@ -9,6 +9,7 @@ Getting the most pixels out of a browser camera takes three steps (`src/features
 3. **Take the still.**
    - **Preferred:** `ImageCapture.takePhoto()` with the maximum `imageWidth`/`imageHeight` from `getPhotoCapabilities()`. This uses the camera's photo pipeline and can return the full sensor resolution, which is often larger than any video mode (e.g. 12 MP vs 8 MP).
    - **Fallback:** draw the current video frame onto a canvas at the stream's native size and encode it as JPEG (quality 0.92).
+   - **Torch on → always the video frame.** `takePhoto()` reconfigures the camera for a still shot, and on some devices (found while testing on an iPhone) that switches the torch off for the capture. The preview looked bright but the saved photo came out dark. The video frame is exactly what the lit preview shows. On the iPhone the stream is already the full 12 MP sensor, so nothing is lost there.
 
 The method used is shown on the review screen (`Full-resolution still` / `Video frame` / `Uploaded file`).
 
@@ -46,13 +47,14 @@ The method used is shown on the review screen (`Full-resolution still` / `Video 
 
 ## 4. Testing
 
-43 tests (Vitest + Testing Library) cover:
+47 tests (Vitest + Testing Library) cover:
 - geometry and alignment across sizes
 - the annotation reducer
 - JSON export
 - quality metrics and thresholds
 - camera error mapping
 - torch and resolution logic against a fake `MediaStreamTrack`
+- choosing the capture method (photo API vs. video frame, including with the torch on)
 - the annotation list UI (rename, delete, select)
 
 The Konva canvas and the live camera depend on real browser APIs (canvas, `getUserMedia`), so they were checked manually in the browser instead.
