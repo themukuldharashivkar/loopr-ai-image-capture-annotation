@@ -12,7 +12,7 @@ Getting the most pixels out of a browser camera takes three steps (`src/camera/`
 
 The method used is shown on the review screen (`Full-resolution still` / `Video frame` / `Uploaded file`).
 
-**Torch.** `capabilities.torch === true` decides whether the toggle is enabled. Toggling calls `applyConstraints({ advanced: [{ torch }] })`, then **reads `getSettings().torch` back** and shows that value. If the camera ignores the request, the UI stays truthful. The torch state is reset whenever the stream restarts.
+**Torch.** `capabilities.torch === true` decides whether the toggle is enabled. Toggling calls `applyConstraints({ advanced: [{ torch }] })`, then **reads `getSettings().torch` back** and shows that value. If the camera ignores the request, the UI stays truthful. The torch state is reset whenever the stream restarts. Verified on a real iPhone in Safari.
 
 **Lifecycle and errors.** `useCamera` owns the stream. It stops every track on unmount or camera switch and guards against races, such as the user leaving before `getUserMedia` resolves. `getUserMedia` error names are mapped to messages the user can act on (`cameraErrors.ts`). A track `ended` event (camera unplugged) shows a "disconnected" state. Insecure contexts and missing APIs are detected before asking for permission.
 
@@ -24,11 +24,11 @@ The method used is shown on the review screen (`Full-resolution still` / `Video 
 |---|---|---|---|---|
 | Resolution | megapixels | ≥ 8 MP | ≥ 2 MP | < 2 MP |
 | File size | JPEG bytes | ≥ 800 KB | ≥ 250 KB | < 250 KB |
-| Sharpness | variance of Laplacian | ≥ 120 | ≥ 50 | < 50 |
+| Sharpness | variance of Laplacian, shown as a 0–100 score | ≥ 120 (score 60) | ≥ 50 (score 25) | < 50 |
 | Lighting | mean luminance (0–255) | 70–200 | 40–70 / 200–225 | < 40 / > 225 |
 
 - **Why these measures:** resolution and file size are what the brief asks for. File size works as a rough proxy for detail and compression, since a blank or blurry JPEG compresses very small. Sharpness and lighting catch the most common real-world failures, motion blur and dark scenes, which resolution alone can't.
-- **Sharpness** uses the variance of the Laplacian: a standard, cheap focus measure. It is computed on a copy downscaled to 512 px on the long side. That keeps analysis fast (a few ms even for 12 MP photos) and makes the score comparable across photo sizes.
+- **Sharpness** uses the variance of the Laplacian: a standard, cheap focus measure. It is computed on a copy downscaled to 512 px on the long side. That keeps analysis fast (a few ms even for 12 MP photos) and makes the score comparable across photo sizes. The raw variance has no upper limit (a photo of text can reach several thousand), so the UI shows it as a score: `variance / 2`, capped at 100. Thresholds are still applied to the raw variance.
 - The **overall level is the worst check**, so one serious problem is never hidden by good numbers elsewhere. Each check includes an actionable tip (e.g. "Too dark. Add light or turn on the torch.").
 - Pixel math (`pixelMetrics.ts`) and scoring (`assessQuality.ts`) are pure functions with unit tests. If canvas analysis fails, the report falls back to resolution and file size only.
 
@@ -46,7 +46,7 @@ The method used is shown on the review screen (`Full-resolution still` / `Video 
 
 ## 4. Testing
 
-41 tests (Vitest + Testing Library) cover:
+43 tests (Vitest + Testing Library) cover:
 - geometry and alignment across sizes
 - the annotation reducer
 - JSON export

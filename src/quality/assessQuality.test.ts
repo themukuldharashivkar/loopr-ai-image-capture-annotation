@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assessQuality } from './assessQuality'
+import { assessQuality, sharpnessScore } from './assessQuality'
 
 const goodPhoto = { width: 4000, height: 3000, sizeBytes: 3 * 1024 * 1024, brightness: 128, sharpness: 300 }
 
@@ -37,5 +37,21 @@ describe('assessQuality', () => {
   it('skips pixel checks when the analysis was not available', () => {
     const report = assessQuality({ width: 4000, height: 3000, sizeBytes: 3 * 1024 * 1024 })
     expect(report.checks.map((check) => check.id)).toEqual(['resolution', 'fileSize'])
+  })
+
+  it('shows sharpness as a 0–100 score', () => {
+    const sharpness = (report: ReturnType<typeof assessQuality>) =>
+      report.checks.find((check) => check.id === 'sharpness')?.value
+
+    expect(sharpness(assessQuality({ ...goodPhoto, sharpness: 60 }))).toBe('30/100')
+    expect(sharpness(assessQuality({ ...goodPhoto, sharpness: 8318 }))).toBe('100/100')
+  })
+})
+
+describe('sharpnessScore', () => {
+  it('scales the variance and caps it at 100', () => {
+    expect(sharpnessScore(0)).toBe(0)
+    expect(sharpnessScore(120)).toBe(60)
+    expect(sharpnessScore(5000)).toBe(100)
   })
 })

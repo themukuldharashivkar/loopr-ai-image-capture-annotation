@@ -26,6 +26,8 @@ export const QUALITY_THRESHOLDS = {
   fileSizeKB: { good: 800, fair: 250 },
   /** Laplacian variance measured at ANALYSIS_SIZE. */
   sharpness: { good: 120, fair: 50 },
+  /** Laplacian variance that counts as a perfect 100/100 sharpness score in the UI. */
+  sharpnessForFullScore: 200,
   /** Mean luminance 0–255. */
   brightness: { tooDark: 40, dim: 70, bright: 200, tooBright: 225 },
 } as const
@@ -71,6 +73,14 @@ function checkFileSize({ sizeBytes }: PhotoMetrics): QualityCheck {
   return { id: 'fileSize', label: 'File size', value: formatBytes(sizeBytes), level, message: messages[level] }
 }
 
+/**
+ * The raw Laplacian variance has no upper limit (photos of text can reach
+ * thousands), so the UI shows it as a 0–100 score that's easier to read.
+ */
+export function sharpnessScore(variance: number): number {
+  return Math.min(100, Math.round((variance / QUALITY_THRESHOLDS.sharpnessForFullScore) * 100))
+}
+
 function checkSharpness(sharpness: number): QualityCheck {
   const level = levelFromMinimums(sharpness, QUALITY_THRESHOLDS.sharpness)
   const messages: Record<QualityLevel, string> = {
@@ -78,7 +88,7 @@ function checkSharpness(sharpness: number): QualityCheck {
     fair: 'Slightly soft. Hold the device steady while capturing.',
     poor: 'Blurry. Hold the device still, make sure the subject is in focus, and retake.',
   }
-  return { id: 'sharpness', label: 'Sharpness', value: Math.round(sharpness).toString(), level, message: messages[level] }
+  return { id: 'sharpness', label: 'Sharpness', value: `${sharpnessScore(sharpness)}/100`, level, message: messages[level] }
 }
 
 function checkBrightness(brightness: number): QualityCheck {
