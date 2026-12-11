@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Photo } from '../types'
+import type { Photo } from '../../types'
 import { analyzePhoto } from './analyzePhoto'
 import { assessQuality, type QualityReport } from './assessQuality'
 

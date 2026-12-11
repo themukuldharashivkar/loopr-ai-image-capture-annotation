@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import type { Annotation } from '../types'
+import type { Annotation } from './types'
 import { AnnotationList } from './AnnotationList'
 
 const annotations: Annotation[] = [

@@ -1,4 +1,4 @@
-import type { Annotation, NormalizedRect } from '../types'
+import type { Annotation, NormalizedRect } from './types'
 
 /** Distinct, readable box colors, cycled as boxes are added. */
 export const ANNOTATION_COLORS = ['#3b82f6', '#f97316', '#22c55e', '#e11d48', '#a855f7', '#eab308', '#14b8a6']

@@ -1,0 +1,90 @@
+/* The level ("good" | "fair" | "poor") comes from a data-level attribute and
+   sets the accent colour used by the dot, border and labels. */
+:is(.compact, .full, .check)[data-level='good'] {
+  --level-color: var(--good);
+}
+:is(.compact, .full, .check)[data-level='fair'] {
+  --level-color: var(--fair);
+}
+:is(.compact, .full, .check)[data-level='poor'] {
+  --level-color: var(--poor);
+}
+
+.pending {
+  color: var(--text-muted);
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--level-color);
+}
+
+/* ----- Compact pill, used in toolbars ----- */
+.compact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Full panel, used on the review page ----- */
+.full {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--level-color);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.header h2 {
+  font-size: 17px;
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: var(--space-3);
+  align-items: baseline;
+}
+
+.checkLabel {
+  font-weight: 500;
+}
+
+.checkValue {
+  font-variant-numeric: tabular-nums;
+}
+
+.checkLevel {
+  min-width: 44px;
+  color: var(--level-color);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  text-transform: capitalize;
+}
+
+.checkMessage {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: 13px;
+}

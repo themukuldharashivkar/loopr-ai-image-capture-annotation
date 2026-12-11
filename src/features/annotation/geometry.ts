@@ -1,4 +1,5 @@
-import type { NormalizedRect, Point, Rect, Size } from '../types'
+import type { Point, Rect, Size } from '../../types'
+import type { NormalizedRect } from './types'
 
 /** Smallest box (in screen pixels) that counts as a deliberate drawing. */
 export const MIN_BOX_SIZE = 8

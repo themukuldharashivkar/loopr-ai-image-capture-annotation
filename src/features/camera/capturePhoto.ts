@@ -1,4 +1,4 @@
-import type { CaptureMethod, Photo } from '../types'
+import type { CaptureMethod, Photo } from '../../types'
 
 const JPEG_QUALITY = 0.92
 

@@ -2,7 +2,8 @@ import type Konva from 'konva'
 import type { Box } from 'konva/lib/shapes/Transformer'
 import { useEffect, useRef } from 'react'
 import { Label, Rect, Tag, Text, Transformer } from 'react-konva'
-import type { Annotation, Rect as PixelRect, Size } from '../types'
+import type { Rect as PixelRect, Size } from '../../types'
+import type { Annotation } from './types'
 import { clamp, clampRect, MIN_BOX_SIZE } from './geometry'
 
 interface AnnotationBoxProps {

@@ -1,13 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { useAnnotations } from './annotation/useAnnotations'
-import { usePhotoQuality } from './quality/usePhotoQuality'
-import { CameraScreen } from './screens/CameraScreen'
-import { ReviewScreen } from './screens/ReviewScreen'
-import type { Photo } from './types'
+import { useAnnotations } from '../features/annotation/useAnnotations'
+import { usePhotoQuality } from '../features/quality/usePhotoQuality'
+import { CameraPage } from '../pages/CameraPage'
+import { ReviewPage } from '../pages/ReviewPage'
+import type { Photo } from '../types'
 
 // The annotation editor pulls in Konva (the bulk of the bundle), so it's only
 // downloaded once the user reaches that step — the camera opens faster.
-const AnnotateScreen = lazy(() => import('./screens/AnnotateScreen').then((m) => ({ default: m.AnnotateScreen })))
+const AnnotatePage = lazy(() => import('../pages/AnnotatePage').then((m) => ({ default: m.AnnotatePage })))
 
 type Step = 'camera' | 'review' | 'annotate'
 
@@ -37,18 +37,18 @@ export default function App() {
   }
 
   if (!photo || step === 'camera') {
-    return <CameraScreen onPhoto={handlePhoto} />
+    return <CameraPage onPhoto={handlePhoto} />
   }
 
   if (step === 'review') {
     return (
-      <ReviewScreen photo={photo} quality={quality} onRetake={handleRetake} onContinue={() => setStep('annotate')} />
+      <ReviewPage photo={photo} quality={quality} onRetake={handleRetake} onContinue={() => setStep('annotate')} />
     )
   }
 
   return (
     <Suspense fallback={<p className="screen-loading">Loading editor…</p>}>
-      <AnnotateScreen
+      <AnnotatePage
         photo={photo}
         quality={quality}
         annotations={annotations}

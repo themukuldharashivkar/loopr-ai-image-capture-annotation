@@ -1,0 +1,46 @@
+.page {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+
+.photo {
+  min-height: 0;
+  padding: var(--space-4);
+  background: #000;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* Wide screens: photo on the left, quality panel on the right. */
+@media (min-width: 900px) {
+  .page {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+  .panel {
+    align-content: start;
+    padding: var(--space-5);
+    border-left: 1px solid var(--border);
+  }
+}

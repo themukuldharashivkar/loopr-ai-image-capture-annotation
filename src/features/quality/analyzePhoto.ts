@@ -1,4 +1,4 @@
-import type { Photo } from '../types'
+import type { Photo } from '../../types'
 import { laplacianVariance, meanBrightness, toGrayscale } from './pixelMetrics'
 
 /**

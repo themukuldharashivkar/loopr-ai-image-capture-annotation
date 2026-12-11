@@ -1,4 +1,5 @@
 import type { QualityLevel, QualityReport } from './assessQuality'
+import styles from './QualityIndicator.module.css'
 
 const SUMMARY: Record<QualityLevel, string> = {
   good: 'Great shot',
@@ -15,7 +16,7 @@ interface QualityIndicatorProps {
 export function QualityIndicator({ report, variant = 'full' }: QualityIndicatorProps) {
   if (!report) {
     return (
-      <div className={`quality quality--${variant}`} aria-live="polite">
+      <div className={`${styles[variant]} ${styles.pending}`} aria-live="polite">
         Checking quality…
       </div>
     )
@@ -25,26 +26,26 @@ export function QualityIndicator({ report, variant = 'full' }: QualityIndicatorP
     const resolution = report.checks.find((check) => check.id === 'resolution')
     const fileSize = report.checks.find((check) => check.id === 'fileSize')
     return (
-      <div className={`quality quality--compact quality--${report.level}`} title={SUMMARY[report.level]}>
-        <span className="quality__dot" />
+      <div className={styles.compact} data-level={report.level} title={SUMMARY[report.level]}>
+        <span className={styles.dot} />
         {resolution?.value} · {fileSize?.value}
       </div>
     )
   }
 
   return (
-    <section className={`quality quality--full quality--${report.level}`} aria-live="polite">
-      <header className="quality__header">
-        <span className="quality__dot" />
+    <section className={styles.full} data-level={report.level} aria-live="polite">
+      <header className={styles.header}>
+        <span className={styles.dot} />
         <h2>{SUMMARY[report.level]}</h2>
       </header>
-      <ul className="quality__checks">
+      <ul className={styles.checks}>
         {report.checks.map((check) => (
-          <li key={check.id} className={`quality-check quality-check--${check.level}`}>
-            <span className="quality-check__label">{check.label}</span>
-            <span className="quality-check__value">{check.value}</span>
-            <span className="quality-check__level">{check.level}</span>
-            <p className="quality-check__message">{check.message}</p>
+          <li key={check.id} className={styles.check} data-level={check.level}>
+            <span className={styles.checkLabel}>{check.label}</span>
+            <span className={styles.checkValue}>{check.value}</span>
+            <span className={styles.checkLevel}>{check.level}</span>
+            <p className={styles.checkMessage}>{check.message}</p>
           </li>
         ))}
       </ul>

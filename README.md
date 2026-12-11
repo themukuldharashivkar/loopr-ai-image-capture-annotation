@@ -47,16 +47,21 @@ It's a static site. On Vercel or Netlify, import the repo and use build command 
 
 ```
 src/
-├── App.tsx               # Step flow: camera → review → annotate
-├── types.ts              # Shared types (Photo, Annotation, Rect…)
-├── screens/              # One component per step
-├── camera/               # useCamera hook, capture strategy, torch/resolution, error mapping
-├── quality/              # Pixel metrics, thresholds, quality hook and indicator
-├── annotation/           # Geometry, reducer, Konva canvas, box and list components
-├── components/           # Small shared UI (icons, upload button)
+├── main.tsx              # Entry point
+├── app/                  # App shell: step flow (camera → review → annotate) and global styles
+├── pages/                # One page per step: CameraPage, ReviewPage, AnnotatePage
+├── features/
+│   ├── camera/           # useCamera hook, capture strategy, torch/resolution, errors, upload fallback
+│   ├── quality/          # Pixel metrics, thresholds, quality hook and indicator
+│   └── annotation/       # Geometry, reducer, Konva canvas, box and list components, types
+├── components/           # Shared UI used across the app (icons)
 ├── hooks/                # Generic hooks (element size, image loading)
-└── utils/                # Formatting, file download
+├── utils/                # Formatting, file download
+├── types.ts              # Shared types (Photo, Size, Rect…)
+└── test/                 # Test setup
 ```
+
+Code is grouped **by feature**: everything about one feature (logic, hooks, components, styles, tests) lives in one folder. Pages compose features, and features only depend on shared code (`components/`, `hooks/`, `utils/`, `types.ts`), never on each other. Tests sit next to the code they test.
 
 The rule throughout is that **logic lives in plain functions and hooks, and components only render**. Geometry, quality scoring, the annotation reducer, error mapping and torch handling are all pure or mockable, and each is unit tested.
 
@@ -64,7 +69,7 @@ The rule throughout is that **logic lives in plain functions and hooks, and comp
 
 - **Vite + React + TypeScript**: fast setup, typed browser APIs
 - **react-konva** for the annotation canvas: it provides hit-testing, dragging and a resize `Transformer`, all with pointer and touch support. Writing that by hand would take much longer and be harder to test
-- **Plain CSS with design tokens** instead of a UI framework: the app has few screens, and a single readable stylesheet is easier to follow than utility classes or a component library
+- **CSS Modules with design tokens** instead of a UI framework: each component has its own `*.module.css` file next to it, with class names scoped automatically. Shared tokens (colours, spacing), resets and button styles live in `app/global.css`. There's no extra dependency, since Vite supports CSS Modules out of the box
 - **`useReducer` for annotations**: every edit is an explicit action, and the reducer is tested without React
 - **Lazy-loaded editor**: Konva makes up most of the bundle, so it only downloads when you reach the annotate step (initial JS is about 75 KB gzipped)
 

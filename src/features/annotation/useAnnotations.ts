@@ -1,5 +1,5 @@
 import { useMemo, useReducer } from 'react'
-import type { Annotation, NormalizedRect } from '../types'
+import type { Annotation, NormalizedRect } from './types'
 import { annotationReducer, initialAnnotationState } from './annotationState'
 
 export function useAnnotations() {

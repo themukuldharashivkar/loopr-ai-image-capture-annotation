@@ -1,0 +1,48 @@
+.page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.toolbarEnd {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* Phones: canvas on top, annotation list below. */
+.workspace {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 38%);
+  min-height: 0;
+}
+
+.canvasArea {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  background: #000;
+}
+
+.hint {
+  padding: 0 var(--space-3) var(--space-3);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Wide screens: canvas on the left, annotation list as a sidebar. */
+@media (min-width: 900px) {
+  .workspace {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}

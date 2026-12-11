@@ -2,7 +2,7 @@
 
 ## 1. Image capture strategy
 
-Getting the most pixels out of a browser camera takes three steps (`src/camera/`):
+Getting the most pixels out of a browser camera takes three steps (`src/features/camera/`):
 
 1. **Open with high ideal constraints.** `getUserMedia({ video: { facingMode, width: { ideal: 4096 }, height: { ideal: 2160 } } })`. Using `ideal` (not `min`/`exact`) means the browser picks the closest supported mode instead of failing.
 2. **Raise to the reported maximum.** After the stream starts, `track.getCapabilities()` tells us the camera's real maximum width and height, and we `applyConstraints` to it. If that fails, the current stream is kept.
@@ -18,7 +18,7 @@ The method used is shown on the review screen (`Full-resolution still` / `Video 
 
 ## 2. Quality assessment
 
-`src/quality/` runs four checks:
+`src/features/quality/` runs four checks:
 
 | Check | Measure | Good | Fair | Poor |
 |---|---|---|---|---|

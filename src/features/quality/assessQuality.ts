@@ -1,4 +1,4 @@
-import { formatBytes, formatMegapixels } from '../utils/format'
+import { formatBytes, formatMegapixels } from '../../utils/format'
 import type { PhotoMetrics } from './analyzePhoto'
 
 export type QualityLevel = 'good' | 'fair' | 'poor'

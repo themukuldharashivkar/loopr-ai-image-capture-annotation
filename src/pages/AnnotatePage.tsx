@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
-import { AnnotationCanvas } from '../annotation/AnnotationCanvas'
-import { AnnotationList } from '../annotation/AnnotationList'
-import { exportAnnotations } from '../annotation/exportAnnotations'
-import type { AnnotationsApi } from '../annotation/useAnnotations'
+import { AnnotationCanvas } from '../features/annotation/AnnotationCanvas'
+import { AnnotationList } from '../features/annotation/AnnotationList'
+import { exportAnnotations } from '../features/annotation/exportAnnotations'
+import type { AnnotationsApi } from '../features/annotation/useAnnotations'
 import { Icon } from '../components/Icon'
-import { QualityIndicator } from '../quality/QualityIndicator'
-import type { QualityReport } from '../quality/assessQuality'
+import { QualityIndicator } from '../features/quality/QualityIndicator'
+import type { QualityReport } from '../features/quality/assessQuality'
 import type { Photo } from '../types'
 import { downloadTextFile } from '../utils/downloadFile'
+import styles from './AnnotatePage.module.css'
 
-interface AnnotateScreenProps {
+interface AnnotatePageProps {
   photo: Photo
   quality: QualityReport | null
   annotations: AnnotationsApi
@@ -17,7 +18,7 @@ interface AnnotateScreenProps {
   onNewPhoto: () => void
 }
 
-export function AnnotateScreen({ photo, quality, annotations, onBack, onNewPhoto }: AnnotateScreenProps) {
+export function AnnotatePage({ photo, quality, annotations, onBack, onNewPhoto }: AnnotatePageProps) {
   useDeleteShortcut(annotations)
 
   function handleExport() {
@@ -26,14 +27,14 @@ export function AnnotateScreen({ photo, quality, annotations, onBack, onNewPhoto
   }
 
   return (
-    <main className="annotate-screen">
-      <header className="toolbar">
+    <main className={styles.page}>
+      <header className={styles.toolbar}>
         <button type="button" className="btn btn--ghost" onClick={onBack} aria-label="Back to review">
           <Icon name="back" />
           <span className="hide-on-mobile">Back</span>
         </button>
         <QualityIndicator report={quality} variant="compact" />
-        <div className="toolbar__end">
+        <div className={styles.toolbarEnd}>
           <button
             type="button"
             className="btn btn--ghost"
@@ -50,8 +51,8 @@ export function AnnotateScreen({ photo, quality, annotations, onBack, onNewPhoto
         </div>
       </header>
 
-      <div className="annotate-screen__workspace">
-        <section className="annotate-screen__canvas">
+      <div className={styles.workspace}>
+        <section className={styles.canvasArea}>
           <AnnotationCanvas
             photo={photo}
             annotations={annotations.annotations}
@@ -60,7 +61,7 @@ export function AnnotateScreen({ photo, quality, annotations, onBack, onNewPhoto
             onCreate={annotations.add}
             onChange={annotations.update}
           />
-          <p className="hint">Drag on the photo to draw a box. Drag a box to move it; use its handles to resize.</p>
+          <p className={styles.hint}>Drag on the photo to draw a box. Drag a box to move it; use its handles to resize.</p>
         </section>
 
         <AnnotationList

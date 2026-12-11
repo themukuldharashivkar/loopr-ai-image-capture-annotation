@@ -1,0 +1,4 @@
+.error {
+  color: var(--poor);
+  font-size: 13px;
+}

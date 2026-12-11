@@ -1,0 +1,101 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+.header h2 {
+  font-size: 15px;
+}
+
+.count {
+  margin-left: var(--space-1);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.empty {
+  padding: 0 var(--space-4);
+  color: var(--text-muted);
+}
+
+.items {
+  flex: 1;
+  margin: 0;
+  /* Extra bottom space so the last row can scroll clear of the home indicator
+     and mobile Safari's floating toolbar, which overlaps the page. */
+  padding: 0 var(--space-2) calc(env(safe-area-inset-bottom) + 72px);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.item:hover {
+  background: var(--surface-raised);
+}
+.selected {
+  border-color: var(--border);
+  background: var(--surface-raised);
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  width: 100%;
+  padding: 2px 4px;
+  margin-left: -4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-weight: 500;
+}
+.label:hover,
+.label:focus {
+  border-color: var(--border);
+  background: var(--bg);
+  outline: none;
+}
+
+.size {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide screens: the list becomes a sidebar on the right. */
+@media (min-width: 900px) {
+  .list {
+    border-top: none;
+    border-left: 1px solid var(--border);
+  }
+  .items {
+    padding-bottom: var(--space-3);
+  }
+}

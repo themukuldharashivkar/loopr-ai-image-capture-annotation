@@ -1,7 +1,8 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { createPhoto } from '../camera/capturePhoto'
-import type { Photo } from '../types'
-import { Icon } from './Icon'
+import { createPhoto } from './capturePhoto'
+import type { Photo } from '../../types'
+import { Icon } from '../../components/Icon'
+import styles from './PhotoUploadButton.module.css'
 
 interface PhotoUploadButtonProps {
   onPhoto: (photo: Photo) => void
@@ -35,7 +36,7 @@ export function PhotoUploadButton({ onPhoto, className = 'btn', label = 'Upload 
       </button>
       <input ref={inputRef} type="file" accept="image/*" hidden onChange={handleChange} />
       {error && (
-        <p className="upload-error" role="alert">
+        <p className={styles.error} role="alert">
           {error}
         </p>
       )}

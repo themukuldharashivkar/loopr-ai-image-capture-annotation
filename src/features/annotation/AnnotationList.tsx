@@ -1,5 +1,7 @@
-import { Icon } from '../components/Icon'
-import type { Annotation, Size } from '../types'
+import { Icon } from '../../components/Icon'
+import type { Size } from '../../types'
+import type { Annotation } from './types'
+import styles from './AnnotationList.module.css'
 
 interface AnnotationListProps {
   annotations: Annotation[]
@@ -22,10 +24,10 @@ export function AnnotationList({
   onClearAll,
 }: AnnotationListProps) {
   return (
-    <aside className="annotation-list" aria-label="Annotations">
-      <header className="annotation-list__header">
+    <aside className={styles.list} aria-label="Annotations">
+      <header className={styles.header}>
         <h2>
-          Annotations <span className="count">{annotations.length}</span>
+          Annotations <span className={styles.count}>{annotations.length}</span>
         </h2>
         {annotations.length > 0 && (
           <button type="button" className="btn btn--ghost btn--small" onClick={onClearAll}>
@@ -35,9 +37,9 @@ export function AnnotationList({
       </header>
 
       {annotations.length === 0 ? (
-        <p className="annotation-list__empty">Drag on the photo to draw your first box.</p>
+        <p className={styles.empty}>Drag on the photo to draw your first box.</p>
       ) : (
-        <ul>
+        <ul className={styles.items}>
           {annotations.map((annotation) => {
             const width = Math.round(annotation.width * imageSize.width)
             const height = Math.round(annotation.height * imageSize.height)
@@ -46,19 +48,19 @@ export function AnnotationList({
             return (
               <li
                 key={annotation.id}
-                className={`annotation-item ${isSelected ? 'annotation-item--selected' : ''}`}
+                className={isSelected ? `${styles.item} ${styles.selected}` : styles.item}
                 onClick={() => onSelect(annotation.id)}
               >
-                <span className="annotation-item__swatch" style={{ background: annotation.color }} />
-                <div className="annotation-item__body">
+                <span className={styles.swatch} style={{ background: annotation.color }} />
+                <div className={styles.body}>
                   <input
-                    className="annotation-item__label"
+                    className={styles.label}
                     value={annotation.label}
                     aria-label="Annotation label"
                     onFocus={() => onSelect(annotation.id)}
                     onChange={(event) => onRename(annotation.id, event.target.value)}
                   />
-                  <span className="annotation-item__size">
+                  <span className={styles.size}>
                     {width} × {height} px
                   </span>
                 </div>

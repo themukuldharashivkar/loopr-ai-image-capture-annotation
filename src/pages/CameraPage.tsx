@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { Icon } from '../components/Icon'
-import { PhotoUploadButton } from '../components/PhotoUploadButton'
+import { PhotoUploadButton } from '../features/camera/PhotoUploadButton'
 import type { Photo } from '../types'
 import { formatMegapixels, formatResolution } from '../utils/format'
-import { useCamera } from '../camera/useCamera'
+import { useCamera } from '../features/camera/useCamera'
+import styles from './CameraPage.module.css'
 
-interface CameraScreenProps {
+interface CameraPageProps {
   onPhoto: (photo: Photo) => void
 }
 
-export function CameraScreen({ onPhoto }: CameraScreenProps) {
+export function CameraPage({ onPhoto }: CameraPageProps) {
   const camera = useCamera()
   const [isCapturing, setIsCapturing] = useState(false)
   const [captureError, setCaptureError] = useState<string | null>(null)
@@ -29,23 +30,23 @@ export function CameraScreen({ onPhoto }: CameraScreenProps) {
   const mirrored = camera.facingMode === 'user' // selfie previews feel natural mirrored
 
   return (
-    <main className="camera-screen">
+    <main className={styles.page}>
       <video
         ref={camera.videoRef}
-        className={`camera-video ${mirrored ? 'camera-video--mirrored' : ''}`}
+        className={mirrored ? `${styles.video} ${styles.mirrored}` : styles.video}
         hidden={camera.status === 'error'}
         playsInline
         muted
         autoPlay
       />
 
-      {camera.status === 'starting' && <p className="camera-message">Starting camera…</p>}
+      {camera.status === 'starting' && <p className={styles.message}>Starting camera…</p>}
 
       {camera.status === 'error' && camera.error && (
-        <section className="camera-error" role="alert">
+        <section className={styles.error} role="alert">
           <h1>{camera.error.title}</h1>
           <p>{camera.error.message}</p>
-          <div className="camera-error__actions">
+          <div className={styles.errorActions}>
             {camera.error.kind !== 'unsupported' && camera.error.kind !== 'insecure-context' && (
               <button type="button" className="btn btn--primary" onClick={camera.restart}>
                 Try again
@@ -58,7 +59,7 @@ export function CameraScreen({ onPhoto }: CameraScreenProps) {
 
       {isLive && (
         <>
-          <header className="camera-topbar">
+          <header className={styles.topbar}>
             {camera.resolution && (
               <span className="chip" title="Live camera resolution">
                 {formatResolution(camera.resolution.width, camera.resolution.height)} ·{' '}
@@ -79,16 +80,16 @@ export function CameraScreen({ onPhoto }: CameraScreenProps) {
           </header>
 
           {captureError && (
-            <p className="camera-toast" role="alert">
+            <p className={styles.toast} role="alert">
               {captureError}
             </p>
           )}
 
-          <footer className="camera-controls">
+          <footer className={styles.controls}>
             <PhotoUploadButton onPhoto={onPhoto} className="icon-btn icon-btn--labelless" label="Upload" />
             <button
               type="button"
-              className="shutter"
+              className={styles.shutter}
               onClick={handleCapture}
               disabled={isCapturing}
               aria-label="Take photo"
@@ -98,7 +99,7 @@ export function CameraScreen({ onPhoto }: CameraScreenProps) {
                 <Icon name="switchCamera" />
               </button>
             ) : (
-              <span className="icon-btn-placeholder" />
+              <span className={styles.controlPlaceholder} />
             )}
           </footer>
         </>

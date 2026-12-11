@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Photo, Size } from '../types'
+import type { Photo, Size } from '../../types'
 import { captureStill, createPhoto } from './capturePhoto'
 import { cameraError, checkCameraSupport, describeCameraError, type CameraError } from './cameraErrors'
 import { IDEAL_VIDEO_RESOLUTION, setTorch, supportsTorch, upgradeToMaxResolution } from './trackControls'

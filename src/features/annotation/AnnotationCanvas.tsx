@@ -1,11 +1,13 @@
 import type Konva from 'konva'
 import { useRef, useState } from 'react'
 import { Image as KonvaImage, Layer, Rect, Stage } from 'react-konva'
-import { useElementSize } from '../hooks/useElementSize'
-import { useLoadedImage } from '../hooks/useLoadedImage'
-import type { Annotation, NormalizedRect, Photo, Point } from '../types'
+import { useElementSize } from '../../hooks/useElementSize'
+import { useLoadedImage } from '../../hooks/useLoadedImage'
+import type { Photo, Point } from '../../types'
+import type { Annotation, NormalizedRect } from './types'
 import { AnnotationBox } from './AnnotationBox'
 import { clampPoint, fitWithin, MIN_BOX_SIZE, rectFromPoints, toNormalized, toPixels } from './geometry'
+import styles from './AnnotationCanvas.module.css'
 
 interface AnnotationCanvasProps {
   photo: Photo
@@ -67,8 +69,8 @@ export function AnnotationCanvas({ photo, annotations, selectedId, onSelect, onC
   const isReady = image && canvasSize.width > 0 && canvasSize.height > 0
 
   return (
-    <div ref={containerRef} className="annotation-canvas">
-      {!isReady && <p className="annotation-canvas__loading">Loading photo…</p>}
+    <div ref={containerRef} className={styles.canvas}>
+      {!isReady && <p className={styles.loading}>Loading photo…</p>}
       {isReady && (
         <Stage
           width={canvasSize.width}

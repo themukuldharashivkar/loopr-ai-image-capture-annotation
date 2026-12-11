@@ -1,10 +1,11 @@
 import { Icon } from '../components/Icon'
-import { QualityIndicator } from '../quality/QualityIndicator'
-import type { QualityReport } from '../quality/assessQuality'
+import { QualityIndicator } from '../features/quality/QualityIndicator'
+import type { QualityReport } from '../features/quality/assessQuality'
 import type { Photo } from '../types'
 import { formatResolution } from '../utils/format'
+import styles from './ReviewPage.module.css'
 
-interface ReviewScreenProps {
+interface ReviewPageProps {
   photo: Photo
   quality: QualityReport | null
   onRetake: () => void
@@ -18,22 +19,22 @@ const METHOD_LABEL: Record<Photo['method'], string> = {
 }
 
 /** Shows the captured photo with its quality report before annotating. */
-export function ReviewScreen({ photo, quality, onRetake, onContinue }: ReviewScreenProps) {
+export function ReviewPage({ photo, quality, onRetake, onContinue }: ReviewPageProps) {
   // When the photo is poor, nudge the user towards retaking it.
   const suggestRetake = quality?.level === 'poor'
 
   return (
-    <main className="review-screen">
-      <div className="review-screen__photo">
+    <main className={styles.page}>
+      <div className={styles.photo}>
         <img src={photo.url} alt="Captured photo" />
       </div>
 
-      <div className="review-screen__panel">
+      <div className={styles.panel}>
         <QualityIndicator report={quality} />
-        <p className="review-screen__meta">
+        <p className={styles.meta}>
           {formatResolution(photo.width, photo.height)} · {METHOD_LABEL[photo.method]}
         </p>
-        <div className="review-screen__actions">
+        <div className={styles.actions}>
           <button type="button" className={`btn ${suggestRetake ? 'btn--primary' : ''}`} onClick={onRetake}>
             <Icon name="retake" />
             <span>Retake</span>

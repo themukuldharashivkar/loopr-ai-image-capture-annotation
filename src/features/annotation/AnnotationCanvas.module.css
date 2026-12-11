@@ -1,0 +1,15 @@
+.canvas {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: var(--space-3);
+  overflow: hidden;
+  cursor: crosshair;
+  /* Let the canvas handle touch drags instead of the page scrolling. */
+  touch-action: none;
+  user-select: none;
+}
+
+.loading {
+  color: var(--text-muted);
+}

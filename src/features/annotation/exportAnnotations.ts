@@ -1,4 +1,5 @@
-import type { Annotation, Size } from '../types'
+import type { Size } from '../../types'
+import type { Annotation } from './types'
 
 export interface ExportedAnnotation {
   label: string
