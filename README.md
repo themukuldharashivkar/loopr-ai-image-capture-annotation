@@ -2,6 +2,8 @@
 
 A React app that captures high-resolution photos with the device camera, rates their quality, and lets you draw and label bounding boxes on them. It works on desktop, tablet and mobile, including touch.
 
+**Live demo:** https://loopr-ai-image-capture-annotation.vercel.app (open it on a phone to use the rear camera and torch)
+
 **Flow:** Camera → Review (quality check) → Annotate → Export JSON
 
 ## Features
