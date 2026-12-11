@@ -12,7 +12,7 @@ type ImageCaptureConstructor = new (track: MediaStreamTrack) => ImageCaptureLike
 /**
  * Takes a still photo from the camera.
  *
- * 1. ImageCapture.takePhoto() (Chromium) uses the camera's photo pipeline and can
+ * 1. ImageCapture.takePhoto() (Chromium, recent iOS Safari) uses the camera's photo pipeline and can
  *    return images larger than the video stream, so it's preferred.
  * 2. Otherwise the current video frame is drawn to a canvas at full stream size.
  */

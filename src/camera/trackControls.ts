@@ -1,8 +1,8 @@
 /**
  * Helpers around a camera MediaStreamTrack: resolution and torch.
  *
- * `torch` is a Chromium extension (mostly available on Android) and is not part
- * of the TypeScript DOM typings yet, so it is typed locally here.
+ * `torch` is supported by Chrome on Android and recent iOS Safari, but it isn't
+ * part of the TypeScript DOM typings yet, so it is typed locally here.
  */
 type TorchCapabilities = MediaTrackCapabilities & { torch?: boolean }
 type TorchSettings = MediaTrackSettings & { torch?: boolean }
