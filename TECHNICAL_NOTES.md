@@ -6,10 +6,10 @@ Getting the most pixels out of a browser camera takes three steps (`src/features
 
 1. **Open with high ideal constraints.** `getUserMedia({ video: { facingMode, width: { ideal: 4096 }, height: { ideal: 2160 } } })`. Using `ideal` (not `min`/`exact`) means the browser picks the closest supported mode instead of failing.
 2. **Raise to the reported maximum.** After the stream starts, `track.getCapabilities()` tells us the camera's real maximum width and height, and we `applyConstraints` to it. If that fails, the current stream is kept.
-3. **Take the still.**
-   - **Preferred:** `ImageCapture.takePhoto()` with the maximum `imageWidth`/`imageHeight` from `getPhotoCapabilities()`. This uses the camera's photo pipeline and can return the full sensor resolution, which is often larger than any video mode (e.g. 12 MP vs 8 MP).
-   - **Fallback:** draw the current video frame onto a canvas at the stream's native size and encode it as JPEG (quality 0.92).
-   - **Torch on → always the video frame.** `takePhoto()` reconfigures the camera for a still shot, and on some devices (found while testing on an iPhone) that switches the torch off for the capture. The preview looked bright but the saved photo came out dark. The video frame is exactly what the lit preview shows. On the iPhone the stream is already the full 12 MP sensor, so nothing is lost there.
+3. **Take the still.** The rule is that the saved photo should look like the preview the user saw.
+   - **Default: the preview frame.** The current video frame is drawn onto a canvas at the stream's full size and encoded as JPEG (quality 0.92). It's grabbed the moment the shutter is tapped, so it's exactly what was on screen.
+   - **`ImageCapture.takePhoto()` only when it adds pixels.** It switches the camera into a separate still-photo mode that can be larger than any video mode (e.g. 12 MP vs 8 MP on some Android phones), so it's used only when `getPhotoCapabilities()` reports a bigger size than the stream.
+   - **Never with the torch on**, and **rejected if it's much darker than the preview** (below 60% of the preview's average brightness). Testing on a real iPhone found two problems with the still-photo mode: it switched the torch off at the moment of capture, and in a dim room it fired before its exposure had adjusted. In both cases the preview looked fine but the saved photo came out much darker (lighting 4% vs a visibly brighter preview). On the iPhone the stream is already the full 12 MP sensor, so the preview frame loses nothing.
 
 The method used is shown on the review screen (`Full-resolution still` / `Video frame` / `Uploaded file`).
 
@@ -47,14 +47,14 @@ The method used is shown on the review screen (`Full-resolution still` / `Video 
 
 ## 4. Testing
 
-47 tests (Vitest + Testing Library) cover:
+49 tests (Vitest + Testing Library) cover:
 - geometry and alignment across sizes
 - the annotation reducer
 - JSON export
 - quality metrics and thresholds
 - camera error mapping
 - torch and resolution logic against a fake `MediaStreamTrack`
-- choosing the capture method (photo API vs. video frame, including with the torch on)
+- choosing the capture method: photo API vs. preview frame, with the torch on, when the photo adds no pixels, and when the photo is underexposed
 - the annotation list UI (rename, delete, select)
 
 The Konva canvas and the live camera depend on real browser APIs (canvas, `getUserMedia`), so they were checked manually in the browser instead.

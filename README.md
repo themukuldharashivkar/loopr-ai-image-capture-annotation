@@ -8,7 +8,7 @@ A React app that captures high-resolution photos with the device camera, rates t
 
 ## Features
 
-- **Camera**: live preview from the highest resolution the camera supports, front/back camera switch, and full-resolution stills via `ImageCapture` where available
+- **Camera**: live preview from the highest resolution the camera supports, front/back camera switch, and photos that match what the preview shows (the full-resolution `ImageCapture` API is used only where it adds pixels and exposes correctly)
 - **Torch**: on/off toggle on supported devices. The button shows the state the camera reports back, and it is disabled with an explanation where the torch isn't supported
 - **Errors**: clear messages for permission denied, no camera, camera busy or disconnected, insecure context and unsupported browsers. An **upload a photo** fallback is always available
 - **Quality indicator**: resolution, file size, sharpness and lighting, each rated good / fair / poor with a tip on how to improve. A poor photo makes *Retake* the primary action
@@ -78,7 +78,7 @@ More detail is in [TECHNICAL_NOTES.md](TECHNICAL_NOTES.md).
 ## Known limitations
 
 - **Torch** only works where the browser exposes it. It has been tested on iPhone Safari, and Chrome on Android supports it too. Desktop browsers and Firefox don't, so the button is disabled there. With the torch on, photos are taken from the live video stream (see the technical notes). On devices where the stream is smaller than the sensor, those photos have a lower resolution
-- **ImageCapture** (full-resolution stills) is available in Chromium browsers and recent iOS Safari. Where it isn't (e.g. Firefox), the app captures a full-size frame from the video stream instead, which is limited to the stream's resolution
+- **Photo resolution** is the video stream's resolution unless the browser's `ImageCapture` API can take a larger photo that's exposed like the preview. On the tested iPhone the stream is the full 12 MP sensor. On phones whose stream is smaller than the sensor, low-light photos may fall back to the stream's resolution
 - **Quality thresholds** are heuristics tuned on typical phone photos. Sharpness is a global measure (shown as a 0–100 score), so a photo with a sharp subject on a deliberately blurred background can rate as "soft"
 - **Annotations are kept in memory**: they are lost on reload. Use Export to save them
 - Boxes are axis-aligned rectangles only (no rotation or polygons). There is no undo/redo or zoom/pan
